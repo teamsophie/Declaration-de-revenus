@@ -1,0 +1,71 @@
+### Test de l'API Déclaration de Revenus
+### Base URL
+@baseUrl = http://localhost:5000
+@token = 
+
+### 1. Inscription d'un nouvel utilisateur
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "prenom": "Jean",
+  "nom": "Dupont",
+  "nas": "123456789",
+  "dateNaissance": "1990-01-15T00:00:00",
+  "courriel": "jean.dupont@example.com",
+  "password": "Password123!",
+  "adresse": "123 Rue Principale",
+  "ville": "Montréal",
+  "codePostal": "H1A 1A1",
+  "telephone": "514-123-4567",
+  "citoyennete": "Canadienne"
+}
+
+### 2. Connexion
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "courriel": "jean.dupont@example.com",
+  "password": "Password123!"
+}
+
+### 3. Obtenir les déclarations d'un utilisateur (nécessite authentification)
+GET {{baseUrl}}/api/declarations?userId=1
+Authorization: Bearer {{token}}
+
+### 4. Créer une nouvelle déclaration
+POST {{baseUrl}}/api/declarations
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "userId": 1,
+  "prenom": "Jean",
+  "nom": "Dupont",
+  "nas": "123456789",
+  "dateNaissance": "1990-01-15T00:00:00",
+  "adresse": "123 Rue Principale",
+  "ville": "Montréal",
+  "codePostal": "H1A 1A1",
+  "telephone": "514-123-4567",
+  "courriel": "jean.dupont@example.com",
+  "citoyennete": "Canadienne",
+  "revenusEmploi": 50000.00,
+  "impotRetenu": 7500.00,
+  "revenusInvestissement": 5000.00,
+  "revenusAutres": 0.00,
+  "rpa": 2000.00,
+  "fraisMedicaux": 500.00,
+  "dons": 200.00,
+  "autresDepenses": 0.00
+}
+
+### 5. Soumettre une déclaration
+POST {{baseUrl}}/api/declarations/1/soumettre
+Authorization: Bearer {{token}}
+
+### 6. Obtenir les avis de cotisation d'un utilisateur
+GET {{baseUrl}}/api/aviscotisations/user/1
+Authorization: Bearer {{token}}
+
